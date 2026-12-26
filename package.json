@@ -1,0 +1,26 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/studio.mjs && vite build",
+        "dev": "vite",
+        "test:studio": "node --test tests/studio.test.mjs"
+    },
+    "devDependencies": {
+        "laravel-vite-plugin": "^3.1",
+        "postcss-rtlcss": "^6.0.0",
+        "sass": "^1.108.2",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "@fontsource/cairo": "^5.3.0",
+        "@fontsource/el-messiri": "^5.3.0",
+        "@fontsource/inter": "^5.3.0",
+        "@fontsource/playfair-display": "^5.3.0",
+        "@fontsource/tajawal": "^5.3.0",
+        "@popperjs/core": "^2.11.8",
+        "bootstrap": "^5.3.8",
+        "bootstrap-icons": "^1.13.2"
+    }
+}

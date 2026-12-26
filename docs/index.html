@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Compose multilingual product campaigns and export original social images privately on your device."
+    />
+    <title>CreatorFlow · Campaign studio</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="mark.svg" width="34" height="34" alt="" />CreatorFlow
+      </div>
+      <nav>
+        <button class="active" id="edit" data-i="studio">Studio</button
+        ><button id="library">
+          <span data-i="drafts">Drafts</span> <small id="count">0</small>
+        </button>
+      </nav>
+      <div class="tools">
+        <select id="lang" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="save">
+          <i data-icon="bookmark"></i><span data-i="save">Save draft</span>
+        </button>
+        <button id="export" class="primary">
+          <i data-icon="down"></i><span data-i="export">Export PNG</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="products">
+        <div class="kicker" data-i="kicker">Workspace</div>
+        <h1 data-i="catalog">Products</h1>
+        <button id="upload" class="upload">
+          <i data-icon="plus"></i><span data-i="upload">Add a photo</span>
+        </button>
+        <input
+          hidden
+          id="file"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+        />
+        <div class="sub" data-i="sample">Sample collection</div>
+        <div id="samples"></div>
+      </section>
+      <section class="middle">
+        <div class="bar">
+          <div id="formats" class="segments"></div>
+          <div class="undo">
+            <button id="undo"><i data-icon="undo"></i></button
+            ><button id="redo"><i data-icon="redo"></i></button>
+          </div>
+        </div>
+        <div class="desk">
+          <canvas
+            width="1080"
+            height="1350"
+            id="art"
+            aria-label="Poster preview"
+          ></canvas>
+        </div>
+        <div class="measure">
+          <span id="resolution" dir="ltr"></span><span class="dot"></span
+          ><span data-i="device">Local preview</span>
+        </div>
+        <div class="presets" id="styles"></div>
+      </section>
+      <section class="panel">
+        <div class="kicker" data-i="properties">Inspector</div>
+        <h2 data-i="custom">Customize</h2>
+        <div class="tabs">
+          <button class="active" id="design" data-i="design">Design</button
+          ><button id="copy" data-i="copy">Caption</button>
+        </div>
+        <div id="fields">
+          <label
+            ><span data-i="brand">Brand</span
+            ><input id="brand" maxlength="32" dir="auto"
+          /></label>
+          <label
+            ><span data-i="headline">Headline</span
+            ><input id="title" maxlength="55" dir="auto"
+          /></label>
+          <label
+            ><span data-i="line">Supporting text</span
+            ><textarea id="line" maxlength="90" rows="2" dir="auto"></textarea>
+          </label>
+          <div class="pair">
+            <label
+              ><span data-i="price">Price</span
+              ><input
+                id="price"
+                inputmode="decimal"
+                maxlength="9"
+                dir="ltr" /></label
+            ><label
+              ><span data-i="currency">Currency</span
+              ><select id="currency">
+                <option>MAD</option>
+                <option>EUR</option>
+                <option>USD</option>
+                <option>GBP</option>
+              </select></label
+            >
+          </div>
+          <label
+            ><span data-i="cta">Call to action</span
+            ><input id="cta" maxlength="31" dir="auto"
+          /></label>
+          <div class="sub" data-i="palette">Brand color</div>
+          <div id="colors"></div>
+          <label class="slide"
+            ><span data-i="crop">Photo focus</span
+            ><input type="range" min="0" max="100" id="focus" value="50"
+          /></label>
+          <label class="linkbrand"
+            ><input id="lock" type="checkbox" /><span data-i="lock"
+              >Keep brand across products</span
+            ></label
+          ><button id="reset" class="light" data-i="reset">
+            Restore sample
+          </button>
+        </div>
+        <div id="captions" hidden>
+          <label
+            ><span data-i="tone">Writing style</span
+            ><select id="tone"></select
+          ></label>
+          <label
+            ><span data-i="caption">Post text</span
+            ><textarea
+              rows="9"
+              maxlength="1700"
+              id="caption"
+              dir="auto"
+            ></textarea>
+          </label>
+          <button class="primary full" id="clipboard" data-i="clipboard">
+            Copy caption</button
+          ><button id="regen" class="light" data-i="regen">
+            Rebuild from design
+          </button>
+          <p class="hint" data-i="note"></p>
+        </div>
+      </section>
+    </main>
+    <dialog id="drawer">
+      <div class="row">
+        <h2 data-i="drafts">Drafts</h2>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <p class="hint" data-i="local"></p>
+      <div id="shelf"></div>
+    </dialog>
+    <div id="msg" role="status" hidden></div>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>

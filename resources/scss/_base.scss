@@ -1,0 +1,63 @@
+// ---------- Base ----------
+html { -webkit-text-size-adjust: 100%; }
+body {
+    font-family: var(--cf-font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+:lang(ar) body { line-height: 1.75; }
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    letter-spacing: -.015em;
+}
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) h4,
+:lang(ar) .h1, :lang(ar) .h2, :lang(ar) .h3, :lang(ar) .h4 {
+    letter-spacing: 0;
+    line-height: 1.45;
+}
+
+.display-hero {
+    font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+}
+:lang(ar) .display-hero { line-height: 1.4; letter-spacing: 0; }
+
+.text-navy { color: var(--cf-navy) !important; }
+
+// Flex helpers not provided by Bootstrap 5.3
+.min-w-0 { min-width: 0 !important; }      // lets flex children shrink so text-truncate works
+.flex-none { flex: none !important; }       // keeps buttons/icons at their natural size
+.text-blue { color: var(--cf-blue) !important; }
+.text-muted-2 { color: var(--cf-gray-500) !important; }
+.bg-sky { background: var(--cf-sky) !important; }
+.bg-navy { background: var(--cf-navy) !important; }
+.fw-800 { font-weight: 800 !important; }
+.small-caps { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+:lang(ar) .small-caps { letter-spacing: 0; font-size: .8rem; }
+
+// Directional icons (arrows/chevrons) flip in RTL
+[dir="rtl"] .bi-flip { display: inline-block; transform: scaleX(-1); }
+
+// Numbers, prices, emails stay LTR inside RTL text.
+// rtl:ignore keeps postcss-rtlcss from flipping `direction: ltr` to rtl.
+/* rtl:ignore */
+.ltr-iso { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+:focus-visible { outline: 3px solid rgba(23, 105, 170, .45); outline-offset: 2px; border-radius: 4px; }
+
+::selection { background: var(--cf-sky-200); color: var(--cf-navy); }
+
+.skip-link {
+    position: absolute; inset-inline-start: 1rem; top: -100px; z-index: 2000;
+    background: var(--cf-navy); color: #fff; padding: .5rem 1rem; border-radius: var(--cf-radius);
+    &:focus { top: 1rem; }
+}
+
+// Prototype ribbon: makes it obvious these are static screens
+.cf-proto-bar {
+    background: var(--cf-navy-900); color: rgba(255,255,255,.75);
+    font-size: .78rem; padding: .35rem 0;
+    a { color: #fff; }
+}

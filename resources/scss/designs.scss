@@ -1,0 +1,270 @@
+// ============================================================
+// CreatorFlow — automatic post design templates
+//
+// One stylesheet serves both the in-app preview (any size) and the
+// final server render (1080 px wide, Phase 5). Every dimension is
+// expressed in "design units": 1u = 1/1080 of the canvas width,
+// computed from container query units. At 1080 px wide, 1u = 1px.
+//
+// A design = layout family × visual direction × brand palette.
+//   Layout families: hero_center, split, full_bleed,
+//                    framed_editorial, floating_card, minimal
+//   Directions:      elegant, modern, minimal, bold, warm, fresh
+// ============================================================
+
+@import '@fontsource/el-messiri/arabic-400.css';
+@import '@fontsource/el-messiri/arabic-600.css';
+@import '@fontsource/el-messiri/arabic-700.css';
+@import '@fontsource/el-messiri/latin-600.css';
+@import '@fontsource/playfair-display/latin-400.css';
+@import '@fontsource/playfair-display/latin-600.css';
+@import '@fontsource/playfair-display/latin-700.css';
+@import '@fontsource/playfair-display/latin-400-italic.css';
+@import '@fontsource/tajawal/arabic-300.css';
+@import '@fontsource/tajawal/arabic-500.css';
+@import '@fontsource/tajawal/arabic-700.css';
+@import '@fontsource/cairo/arabic-900.css';
+@import '@fontsource/cairo/latin-700.css';
+@import '@fontsource/cairo/latin-900.css';
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/900.css';
+
+.cfd-wrap {
+    container-type: inline-size;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1080 / 1350;
+    &[data-format="square"] { aspect-ratio: 1; }
+    &[data-format="story"] { aspect-ratio: 1080 / 1920; }
+}
+
+.cfd {
+    --u: calc(100cqw / 1080);
+    // Palette (overridden inline from the business brand)
+    --c-primary: #102A43;
+    --c-accent: #C9A45C;
+    --c-bg: #F7F2EA;
+    --c-ink: #1B1B1F;
+    --c-on-primary: #FFFFFF;
+    // Type (overridden by direction)
+    --f-display: 'Inter', sans-serif;
+    --f-body: 'Inter', sans-serif;
+    --w-display: 800;
+    --ls-display: -0.02em;
+
+    position: absolute; inset: 0; overflow: hidden;
+    font-family: var(--f-body);
+    color: var(--c-ink);
+    background: var(--c-bg);
+    line-height: 1.2;
+    -webkit-font-smoothing: antialiased;
+    text-align: start;
+
+    * { box-sizing: border-box; margin: 0; }
+    img { display: block; max-width: none; }
+}
+
+// ---------- Directions (type + mood) ----------
+.cfd--elegant { --f-display: 'Playfair Display', 'El Messiri', serif; --f-body: 'Inter', sans-serif; --w-display: 600; --ls-display: -0.01em; }
+.cfd--modern  { --f-display: 'Inter', 'Cairo', sans-serif; --f-body: 'Inter', sans-serif; --w-display: 800; --ls-display: -0.035em; }
+.cfd--minimal { --f-display: 'Inter', 'Tajawal', sans-serif; --f-body: 'Inter', sans-serif; --w-display: 300; --ls-display: -0.03em; }
+.cfd--bold    { --f-display: 'Inter', 'Cairo', sans-serif; --f-body: 'Inter', sans-serif; --w-display: 900; --ls-display: -0.04em; }
+.cfd--warm    { --f-display: 'Playfair Display', 'El Messiri', serif; --f-body: 'Inter', sans-serif; --w-display: 700; --ls-display: -0.01em; }
+.cfd--fresh   { --f-display: 'Inter', 'Cairo', sans-serif; --f-body: 'Inter', sans-serif; --w-display: 700; --ls-display: -0.025em; }
+
+// Arabic content (ar, ar-MA Darija): Arabic display faces, no negative tracking
+.cfd:lang(ar) { --ls-display: 0; --f-body: 'Tajawal', 'Cairo', sans-serif; }
+.cfd--elegant:lang(ar), .cfd--warm:lang(ar) { --f-display: 'El Messiri', serif; }
+.cfd--modern:lang(ar), .cfd--bold:lang(ar), .cfd--fresh:lang(ar) { --f-display: 'Cairo', sans-serif; }
+.cfd--modern:lang(ar) { --w-display: 900; }
+.cfd--minimal:lang(ar) { --f-display: 'Tajawal', sans-serif; --w-display: 500; }
+
+// ---------- Shared elements ----------
+.cfd-h { font-family: var(--f-display); font-weight: var(--w-display); letter-spacing: var(--ls-display); line-height: 1.05; color: inherit; text-wrap: balance; }
+.cfd:lang(ar) .cfd-h { line-height: 1.35; }
+.cfd-sub { font-size: calc(var(--u) * 38); line-height: 1.35; font-weight: 500; }
+.cfd:lang(ar) .cfd-sub { line-height: 1.6; font-size: calc(var(--u) * 40); }
+
+.cfd-brand { display: inline-flex; align-items: center; gap: calc(var(--u) * 16); font-weight: 700; font-size: calc(var(--u) * 30); letter-spacing: .02em; }
+.cfd:lang(ar) .cfd-brand { letter-spacing: 0; font-size: calc(var(--u) * 32); }
+.cfd-mark { width: calc(var(--u) * 64); height: calc(var(--u) * 64); border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-weight: 800; font-size: calc(var(--u) * 26); background: var(--c-primary); color: var(--c-on-primary); font-family: var(--f-display); letter-spacing: 0; }
+.cfd-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+
+.cfd { --f-price: 'Inter', 'Cairo', sans-serif; }
+.cfd:lang(ar) { --f-price: 'Cairo', 'Inter', sans-serif; }
+.cfd-price { font-family: var(--f-price); font-weight: 800; white-space: nowrap; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.cfd:lang(ar) .cfd-price { direction: rtl; }
+.cfd-price small { font-size: .45em; font-weight: 700; margin-inline-start: .2em; }
+
+.cfd-cta { display: inline-flex; align-items: center; gap: calc(var(--u) * 14); border-radius: 999px; font-weight: 700;
+    font-size: calc(var(--u) * 32); padding: calc(var(--u) * 22) calc(var(--u) * 40); white-space: nowrap; }
+.cfd-cta svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.cfd:lang(ar) .cfd-cta svg { transform: scaleX(-1); }
+
+.cfd-photo { overflow: hidden; background: rgba(0,0,0,.06); }
+.cfd-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.cfd-tag { display: inline-block; font-weight: 800; font-size: calc(var(--u) * 26); letter-spacing: .12em; text-transform: uppercase;
+    padding: calc(var(--u) * 12) calc(var(--u) * 24); border-radius: 999px; }
+.cfd:lang(ar) .cfd-tag { letter-spacing: 0; font-size: calc(var(--u) * 30); padding-block: calc(var(--u) * 8); }
+
+// ============================================================
+// 1. HERO CENTER — product in a big medallion, centred, headline on top
+// ============================================================
+.cfd-l-hero_center {
+    background:
+        radial-gradient(circle at 50% 56%, color-mix(in srgb, var(--c-primary) 70%, #fff) 0%, var(--c-primary) 46%, color-mix(in srgb, var(--c-primary) 80%, #000) 100%);
+    color: var(--c-on-primary);
+    text-align: center;
+
+    .cfd-top { position: absolute; top: calc(var(--u) * 64); inset-inline: calc(var(--u) * 70); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 34); }
+    .cfd-brand .cfd-mark { background: var(--c-on-primary); color: var(--c-primary); }
+    .cfd-h { font-size: calc(var(--u) * 88 * var(--hs, 1)); max-width: calc(var(--u) * 900); }
+    .cfd-ring { position: absolute; left: 50%; top: 57%; width: calc(var(--u) * 740); height: calc(var(--u) * 740); transform: translate(-50%, -50%);
+        border-radius: 50%; border: calc(var(--u) * 2) dashed color-mix(in srgb, var(--c-on-primary) 35%, transparent); }
+    .cfd-photo { position: absolute; left: 50%; top: 57%; width: calc(var(--u) * 560); height: calc(var(--u) * 560); transform: translate(-50%, -50%);
+        border-radius: 50%; border: calc(var(--u) * 16) solid var(--c-on-primary); box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 80) rgba(0,0,0,.35); }
+    .cfd-badge { position: absolute; top: calc(57% - var(--u) * 300); inset-inline-end: calc(var(--u) * 170); width: calc(var(--u) * 210); height: calc(var(--u) * 210);
+        border-radius: 50%; background: var(--c-accent); color: var(--c-ink); display: grid; place-items: center; transform: rotate(-10deg);
+        box-shadow: 0 calc(var(--u) * 16) calc(var(--u) * 30) rgba(0,0,0,.25); }
+    .cfd-badge .cfd-price { font-size: calc(var(--u) * 60 * var(--ps, 1)); line-height: 1; }
+    .cfd-badge .cfd-price small { display: block; font-size: calc(var(--u) * 26); margin: 0; text-align: center; }
+    .cfd-bottom { position: absolute; bottom: calc(var(--u) * 70); inset-inline: calc(var(--u) * 70); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 30); }
+    .cfd-sub { opacity: .92; max-width: calc(var(--u) * 820); }
+    .cfd-cta { background: var(--c-on-primary); color: var(--c-primary); }
+}
+
+// ============================================================
+// 2. SPLIT — photo fills one half, structured text panel on the other
+// ============================================================
+.cfd-l-split {
+    display: grid; grid-template-columns: 54% 46%;
+    background: var(--c-bg);
+
+    .cfd-photo { height: 100%; position: relative; }
+    .cfd-photo::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: calc(var(--u) * 14); background: var(--c-accent); }
+    .cfd-panel { display: flex; flex-direction: column; padding: calc(var(--u) * 70) calc(var(--u) * 56); gap: calc(var(--u) * 28); }
+    .cfd-brand { color: var(--c-primary); font-size: calc(var(--u) * 26); }
+    .cfd-brand .cfd-mark { width: calc(var(--u) * 54); height: calc(var(--u) * 54); font-size: calc(var(--u) * 22); }
+    .cfd-tag { align-self: flex-start; background: color-mix(in srgb, var(--c-primary) 12%, transparent); color: var(--c-primary); margin-top: auto; }
+    .cfd-h { font-size: calc(var(--u) * 76 * var(--hs, 1)); color: var(--c-primary); }
+    .cfd-rule { width: calc(var(--u) * 90); height: calc(var(--u) * 10); border-radius: 10px; background: var(--c-accent); }
+    .cfd-sub { color: color-mix(in srgb, var(--c-ink) 78%, transparent); font-size: calc(var(--u) * 34); }
+    .cfd-price { font-size: calc(var(--u) * 86 * var(--ps, 1)); color: var(--c-ink); margin-top: auto; line-height: 1; }
+    .cfd-cta { background: var(--c-primary); color: var(--c-on-primary); align-self: stretch; justify-content: center; }
+    .cfd-contact { font-size: calc(var(--u) * 24); color: color-mix(in srgb, var(--c-ink) 60%, transparent); font-weight: 600; direction: ltr; unicode-bidi: isolate; text-align: center; }
+}
+
+// ============================================================
+// 3. FULL BLEED — the photo is the whole canvas, strong text band at the bottom
+// ============================================================
+.cfd-l-full_bleed {
+    background: #000; color: #fff;
+
+    .cfd-photo { position: absolute; inset: 0; }
+    .cfd-shade { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 42%, color-mix(in srgb, var(--c-primary) 75%, #000) 78%, color-mix(in srgb, var(--c-primary) 92%, #000) 100%); }
+    .cfd-brand { position: absolute; top: calc(var(--u) * 56); inset-inline-start: calc(var(--u) * 56); padding: calc(var(--u) * 12) calc(var(--u) * 26) calc(var(--u) * 12) calc(var(--u) * 12);
+        background: rgba(255,255,255,.16); backdrop-filter: blur(10px); border-radius: 999px; border: 1px solid rgba(255,255,255,.25); }
+    .cfd-brand .cfd-mark { background: #fff; color: var(--c-primary); }
+    .cfd-content { position: absolute; inset-inline: calc(var(--u) * 72); bottom: calc(var(--u) * 72); display: flex; flex-direction: column; gap: calc(var(--u) * 26); }
+    .cfd-tag { align-self: flex-start; background: var(--c-accent); color: var(--c-ink); }
+    .cfd-h { font-size: calc(var(--u) * 116 * var(--hs, 1)); text-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 30) rgba(0,0,0,.25); }
+    .cfd-sub { color: rgba(255,255,255,.88); max-width: calc(var(--u) * 820); }
+    .cfd-row { display: flex; align-items: center; gap: calc(var(--u) * 24); margin-top: calc(var(--u) * 14); flex-wrap: wrap; }
+    .cfd-price { font-size: calc(var(--u) * 62 * var(--ps, 1)); background: #fff; color: var(--c-primary); border-radius: calc(var(--u) * 20); padding: calc(var(--u) * 10) calc(var(--u) * 30); }
+    .cfd-cta { border: calc(var(--u) * 3) solid rgba(255,255,255,.85); color: #fff; }
+}
+[dir="rtl"] .cfd-l-full_bleed .cfd-brand { padding: calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 12) calc(var(--u) * 26); }
+
+// ============================================================
+// 4. FRAMED EDITORIAL — product inside an arch, magazine-like composition
+// ============================================================
+.cfd-l-framed_editorial {
+    background:
+        radial-gradient(circle at 50% 38%, #fff 0%, transparent 60%),
+        var(--c-bg);
+    text-align: center;
+
+    .cfd-border { position: absolute; inset: calc(var(--u) * 34); border: calc(var(--u) * 2) solid color-mix(in srgb, var(--c-accent) 70%, transparent); pointer-events: none; }
+    .cfd-brand { position: absolute; top: calc(var(--u) * 78); left: 0; right: 0; justify-content: center; color: var(--c-primary);
+        font-size: calc(var(--u) * 26); letter-spacing: .32em; text-transform: uppercase; font-weight: 600; }
+    &:lang(ar) .cfd-brand { letter-spacing: 0; font-size: calc(var(--u) * 34); }
+    .cfd-arch-outline { position: absolute; left: 50%; top: calc(var(--u) * 152); width: calc(var(--u) * 640); height: calc(var(--u) * 770); transform: translateX(-50%);
+        border-radius: calc(var(--u) * 320) calc(var(--u) * 320) calc(var(--u) * 12) calc(var(--u) * 12); border: calc(var(--u) * 2) solid var(--c-accent); }
+    .cfd-photo { position: absolute; left: 50%; top: calc(var(--u) * 172); width: calc(var(--u) * 600); height: calc(var(--u) * 730); transform: translateX(-50%);
+        border-radius: calc(var(--u) * 300) calc(var(--u) * 300) calc(var(--u) * 6) calc(var(--u) * 6); }
+    .cfd-text { position: absolute; left: calc(var(--u) * 90); right: calc(var(--u) * 90); top: calc(var(--u) * 950); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 18); }
+    .cfd-h { font-size: calc(var(--u) * 82 * var(--hs, 1)); color: var(--c-primary); }
+    .cfd-ornament { display: flex; align-items: center; gap: calc(var(--u) * 18); color: var(--c-accent); width: calc(var(--u) * 420); }
+    .cfd-ornament::before, .cfd-ornament::after { content: ""; flex: 1; height: calc(var(--u) * 2); background: currentColor; }
+    .cfd-ornament i { width: calc(var(--u) * 14); height: calc(var(--u) * 14); background: currentColor; transform: rotate(45deg); }
+    .cfd-sub { font-size: calc(var(--u) * 34); color: color-mix(in srgb, var(--c-ink) 75%, transparent); font-style: italic; font-family: 'Playfair Display', serif; font-weight: 400; }
+    &:lang(ar) .cfd-sub { font-style: normal; font-family: var(--f-body); }
+    .cfd-meta { display: flex; align-items: center; gap: calc(var(--u) * 30); margin-top: calc(var(--u) * 6); }
+    .cfd-price { font-size: calc(var(--u) * 50 * var(--ps, 1)); color: var(--c-accent); font-weight: 700; font-family: var(--f-display); }
+    .cfd-cta { padding: 0; border-radius: 0; color: var(--c-primary); font-size: calc(var(--u) * 28); border-bottom: calc(var(--u) * 3) solid var(--c-primary); padding-bottom: calc(var(--u) * 6); }
+}
+
+// ============================================================
+// 5. FLOATING CARD — tilted photo card on a patterned brand background, price sticker
+// ============================================================
+.cfd-l-floating_card {
+    background-color: var(--c-primary);
+    background-image: radial-gradient(color-mix(in srgb, var(--c-on-primary) 16%, transparent) calc(var(--u) * 3), transparent calc(var(--u) * 4));
+    background-size: calc(var(--u) * 44) calc(var(--u) * 44);
+    color: var(--c-on-primary);
+
+    .cfd-blob { position: absolute; width: calc(var(--u) * 760); height: calc(var(--u) * 760); border-radius: 50%; top: calc(var(--u) * -120); inset-inline-end: calc(var(--u) * -200);
+        background: var(--c-accent); opacity: .9; }
+    .cfd-brand { position: absolute; top: calc(var(--u) * 60); inset-inline-start: calc(var(--u) * 64); }
+    .cfd-brand .cfd-mark { background: var(--c-on-primary); color: var(--c-primary); }
+    .cfd-card { position: absolute; top: calc(var(--u) * 150); inset-inline-start: calc(var(--u) * 100); width: calc(var(--u) * 540); padding: calc(var(--u) * 22) calc(var(--u) * 22) calc(var(--u) * 26);
+        background: #fff; border-radius: calc(var(--u) * 28); transform: rotate(-4deg); box-shadow: 0 calc(var(--u) * 40) calc(var(--u) * 80) rgba(0,0,0,.35); }
+    &[dir="rtl"] .cfd-card { transform: rotate(4deg); }
+    .cfd-card .cfd-photo { aspect-ratio: 1; border-radius: calc(var(--u) * 16); }
+    .cfd-card-label { color: var(--c-ink); font-weight: 700; font-size: calc(var(--u) * 30); padding: calc(var(--u) * 20) calc(var(--u) * 8) 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cfd-sticker { position: absolute; top: calc(var(--u) * 520); inset-inline-end: calc(var(--u) * 130); width: calc(var(--u) * 250); height: calc(var(--u) * 250); border-radius: 50%;
+        background: #fff; color: var(--c-primary); display: grid; place-items: center; text-align: center; transform: rotate(12deg);
+        box-shadow: 0 calc(var(--u) * 20) calc(var(--u) * 40) rgba(0,0,0,.3); border: calc(var(--u) * 8) dashed var(--c-accent); }
+    .cfd-sticker .cfd-price { font-size: calc(var(--u) * 66 * var(--ps, 1)); line-height: 1; }
+    .cfd-sticker .cfd-price small { display: block; text-align: center; margin: calc(var(--u) * 6) 0 0; font-size: calc(var(--u) * 28); }
+    .cfd-content { position: absolute; inset-inline: calc(var(--u) * 80); bottom: calc(var(--u) * 76); display: flex; flex-direction: column; gap: calc(var(--u) * 24); }
+    .cfd-h { font-size: calc(var(--u) * 94 * var(--hs, 1)); }
+    .cfd-sub { opacity: .9; max-width: calc(var(--u) * 760); }
+    .cfd-cta { align-self: flex-start; background: var(--c-accent); color: var(--c-ink); }
+}
+
+// ============================================================
+// 6. MINIMAL — lots of white space, light headline, small offset product
+// ============================================================
+.cfd-l-minimal {
+    background: color-mix(in srgb, var(--c-bg) 55%, #fff);
+
+    .cfd-text { position: absolute; top: calc(var(--u) * 96); inset-inline: calc(var(--u) * 88); display: flex; flex-direction: column; gap: calc(var(--u) * 30); }
+    .cfd-kicker { font-size: calc(var(--u) * 26); font-weight: 700; color: var(--c-accent); letter-spacing: .25em; text-transform: uppercase; }
+    &:lang(ar) .cfd-kicker { letter-spacing: 0; font-size: calc(var(--u) * 32); }
+    .cfd-h { font-size: calc(var(--u) * 106 * var(--hs, 1)); color: var(--c-ink); max-width: calc(var(--u) * 860); line-height: 1.02; }
+    &:lang(ar) .cfd-h { line-height: 1.3; }
+    .cfd-h b { font-weight: 700; color: var(--c-primary); }
+    .cfd-line { width: calc(var(--u) * 120); height: calc(var(--u) * 4); background: var(--c-ink); }
+    .cfd-sub { color: color-mix(in srgb, var(--c-ink) 65%, transparent); font-weight: 400; font-size: calc(var(--u) * 34); max-width: calc(var(--u) * 560); }
+    .cfd-photo { position: absolute; bottom: calc(var(--u) * 90); inset-inline-end: calc(var(--u) * 88); width: calc(var(--u) * 500); height: calc(var(--u) * 620);
+        border-radius: calc(var(--u) * 24); box-shadow: 0 calc(var(--u) * 50) calc(var(--u) * 90) -30px rgba(0,0,0,.35); }
+    .cfd-foot { position: absolute; bottom: calc(var(--u) * 90); inset-inline-start: calc(var(--u) * 88); display: flex; flex-direction: column; gap: calc(var(--u) * 26); max-width: calc(var(--u) * 360); }
+    .cfd-price { font-size: calc(var(--u) * 58 * var(--ps, 1)); color: var(--c-ink); font-weight: 600; }
+    .cfd-cta { padding: 0; color: var(--c-primary); font-size: calc(var(--u) * 30); }
+    .cfd-brand { color: color-mix(in srgb, var(--c-ink) 70%, transparent); font-size: calc(var(--u) * 26); font-weight: 600; }
+    .cfd-brand .cfd-mark { width: calc(var(--u) * 52); height: calc(var(--u) * 52); font-size: calc(var(--u) * 22); }
+}
+
+// ---------- Shared helpers (Phase 2 wizard preview) ----------
+// Optional elements (sub, tag, kicker, price) are always rendered and hidden
+// when empty, so client-side preview data can show or hide them.
+.cfd [hidden] { display: none !important; }
+.cfd-price-old { font-size: .5em; font-weight: 600; opacity: .6; margin-inline-end: .35em; text-decoration-thickness: .08em; }
+
+// Brand logo inside the mark (business profile, step 5): shown whole on a white disc
+.cfd-mark.has-logo { background: #fff; padding: calc(var(--u) * 4); box-shadow: 0 0 0 calc(var(--u) * 1) rgba(0,0,0,.08); }
+.cfd-mark.has-logo img { object-fit: contain; border-radius: 50%; }
