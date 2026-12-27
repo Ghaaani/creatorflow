@@ -330,6 +330,8 @@ function sync() {
     ready = false;
     const img = new Image();
     current = img;
+    // The canvas can only be saved when the photo allows it, also from a file server.
+    img.crossOrigin = "anonymous";
     img.dataset.url = state.src;
     img.onload = () => {
       if (current === img) {

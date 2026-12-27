@@ -726,7 +726,7 @@ dialog[open] {
   }
   #lang {
     order: 1;
-    max-width: 104px;
+    max-width: 90px;
   }
   header::before {
     content: "";

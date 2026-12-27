@@ -198,7 +198,7 @@ export function render(
       if (two > size) {
         setSize(two);
         lines.forEach((line, i) =>
-          c.fillText(line, x, y + (i - 0.5) * two * 1.12, maxWidth),
+          c.fillText(line, x, y + ((i - 0.5) * 1.06 - 0.17) * two, maxWidth),
         );
         c.restore();
         return;
