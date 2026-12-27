@@ -615,7 +615,7 @@ dialog[open] {
     flex: 1;
     gap: 12px;
     overflow-x: auto;
-    scrollbar-width: thin;
+    scrollbar-width: none;
     padding: 6px;
   }
   #samples button {
@@ -727,7 +727,10 @@ dialog[open] {
   }
   #lang {
     order: 1;
-    max-width: 90px;
+    max-width: 98px;
+    padding-inline: 11px 26px;
+    background-position-x: right 9px;
+    font-size: 14px;
   }
   header::before {
     content: "";
@@ -738,6 +741,9 @@ dialog[open] {
   #all,
   #export {
     order: 3;
+  }
+  [dir="rtl"] #lang {
+    background-position-x: left 9px;
   }
   #library {
     padding-inline: 8px;
