@@ -3,34 +3,52 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CreatorFlow · Campaign studio</title>
     <meta
       name="description"
-      content="Compose multilingual product campaigns and export original social images privately on your device."
+      content="Turn one product photo and a price into a post, a square and a story. Works in English, French and Arabic, and your photo stays on your device."
     />
-    <title>CreatorFlow · Campaign studio</title>
+    <meta property="og:title" content="CreatorFlow · Campaign studio" />
+    <meta
+      property="og:description"
+      content="One product photo becomes a post, a square and a story, in English, French or Arabic."
+    />
+    <meta
+      property="og:image"
+      content="https://ghaaani.github.io/creatorflow/preview.webp"
+    />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" href="mark.svg" />
     <link rel="stylesheet" href="studio.css" />
   </head>
   <body>
     <header>
-      <div class="logo">
-        <img src="mark.svg" width="34" height="34" alt="" />CreatorFlow
-      </div>
-      <nav>
-        <button class="active" id="edit" data-i="studio">Studio</button
-        ><button id="library">
-          <span data-i="drafts">Drafts</span> <small id="count">0</small>
-        </button>
-      </nav>
+      <h1 class="logo">
+        <img src="mark.svg" width="32" height="32" alt="" />CreatorFlow
+      </h1>
+      <button id="library" class="plain">
+        <span data-i="drafts">Drafts</span> <small id="count">0</small>
+      </button>
+      <a
+        class="plain guide"
+        href="https://github.com/Ghaaani/creatorflow"
+        data-i="guide"
+        >Guide</a
+      >
       <div class="tools">
+        <div class="undo">
+          <button id="undo" class="plain"><i data-icon="undo"></i></button
+          ><button id="redo" class="plain"><i data-icon="redo"></i></button>
+        </div>
         <select id="lang" aria-label="Language">
-          <option value="en">EN</option>
-          <option value="fr">FR</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
           <option value="ar">العربية</option>
         </select>
         <button id="save">
           <i data-icon="bookmark"></i><span data-i="save">Save draft</span>
         </button>
+        <button id="all"><span data-i="all">All 3 sizes</span></button>
         <button id="export" class="primary">
           <i data-icon="down"></i><span data-i="export">Export PNG</span>
         </button>
@@ -38,8 +56,7 @@
     </header>
     <main>
       <section class="products">
-        <div class="kicker" data-i="kicker">Workspace</div>
-        <h1 data-i="catalog">Products</h1>
+        <h2 data-i="catalog">Products</h2>
         <button id="upload" class="upload">
           <i data-icon="plus"></i><span data-i="upload">Add a photo</span>
         </button>
@@ -49,37 +66,43 @@
           type="file"
           accept="image/jpeg,image/png,image/webp"
         />
-        <div class="sub" data-i="sample">Sample collection</div>
         <div id="samples"></div>
       </section>
       <section class="middle">
-        <div class="bar">
-          <div id="formats" class="segments"></div>
-          <div class="undo">
-            <button id="undo"><i data-icon="undo"></i></button
-            ><button id="redo"><i data-icon="redo"></i></button>
-          </div>
-        </div>
         <div class="desk">
           <canvas
             width="1080"
             height="1350"
             id="art"
+            role="img"
             aria-label="Poster preview"
           ></canvas>
         </div>
-        <div class="measure">
-          <span id="resolution" dir="ltr"></span><span class="dot"></span
-          ><span data-i="device">Local preview</span>
+        <p class="measure">
+          <span id="resolution" dir="ltr"></span>,
+          <span data-i="device">Local preview</span>
+        </p>
+        <div class="choices">
+          <div>
+            <h3 data-i="size">Size</h3>
+            <div id="formats" class="thumbs"></div>
+          </div>
+          <div>
+            <h3 data-i="layout">Layout</h3>
+            <div id="styles" class="thumbs"></div>
+          </div>
         </div>
-        <div class="presets" id="styles"></div>
       </section>
       <section class="panel">
-        <div class="kicker" data-i="properties">Inspector</div>
-        <h2 data-i="custom">Customize</h2>
         <div class="tabs">
-          <button class="active" id="design" data-i="design">Design</button
-          ><button id="copy" data-i="copy">Caption</button>
+          <button
+            class="active"
+            id="design"
+            aria-pressed="true"
+            data-i="design"
+          >
+            Design</button
+          ><button id="copy" aria-pressed="false" data-i="copy">Caption</button>
         </div>
         <div id="fields">
           <label
@@ -116,17 +139,18 @@
             ><span data-i="cta">Call to action</span
             ><input id="cta" maxlength="31" dir="auto"
           /></label>
-          <div class="sub" data-i="palette">Brand color</div>
+          <h3 data-i="palette">Brand color</h3>
           <div id="colors"></div>
+          <label class="check"
+            ><input id="lock" type="checkbox" /><span data-i="lock"
+              >Keep brand across products</span
+            ></label
+          >
           <label class="slide"
             ><span data-i="crop">Photo focus</span
             ><input type="range" min="0" max="100" id="focus" value="50"
           /></label>
-          <label class="linkbrand"
-            ><input id="lock" type="checkbox" /><span data-i="lock"
-              >Keep brand across products</span
-            ></label
-          ><button id="reset" class="light" data-i="reset">
+          <button id="reset" class="light" data-i="reset">
             Restore sample
           </button>
         </div>
@@ -138,7 +162,7 @@
           <label
             ><span data-i="caption">Post text</span
             ><textarea
-              rows="9"
+              rows="11"
               maxlength="1700"
               id="caption"
               dir="auto"
@@ -153,15 +177,24 @@
         </div>
       </section>
     </main>
-    <dialog id="drawer">
+    <dialog id="drawer" aria-labelledby="drawerTitle">
       <div class="row">
-        <h2 data-i="drafts">Drafts</h2>
-        <button id="close" aria-label="Close">✕</button>
+        <h2 id="drawerTitle" data-i="drafts">Drafts</h2>
+        <button id="close" class="plain" aria-label="Close">
+          <i data-icon="cross"></i>
+        </button>
       </div>
       <p class="hint" data-i="local"></p>
       <div id="shelf"></div>
     </dialog>
     <div id="msg" role="status" hidden></div>
+    <noscript
+      ><p class="noscript">
+        CreatorFlow draws your campaign in the browser, so it needs JavaScript.
+        Turn it on, or read the
+        <a href="https://github.com/Ghaaani/creatorflow">guide on GitHub</a>.
+      </p></noscript
+    >
     <script type="module" src="studio.js"></script>
   </body>
 </html>

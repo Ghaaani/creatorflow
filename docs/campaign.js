@@ -94,11 +94,30 @@ export function cost(s, lang) {
     ? formatAmount(n, lang) + " " + s.currency
     : "";
 }
-export function render(canvas, photo, s, lang, style = s.style, thumb = false) {
-  const h = thumb ? 1350 : sizes[s.format],
+// The fonts travel with the page, so an export looks the same on every computer.
+const DISPLAY = '"Playfair Display", "El Messiri", Georgia, serif';
+const SANS = "Inter, Tajawal, Arial, sans-serif";
+export const fontsReady = () =>
+  Promise.all(
+    [`500 40px ${DISPLAY}`, `400 40px ${SANS}`, `600 40px ${SANS}`].flatMap(
+      (font) => [
+        document.fonts.load(font, "Aé"),
+        document.fonts.load(font, "عربي"),
+      ],
+    ),
+  ).catch(() => {});
+
+export function render(
+  canvas,
+  photo,
+  s,
+  lang,
+  { style = s.style, format = s.format, width = 1080 } = {},
+) {
+  const h = sizes[format],
     rtl = lang === "ar";
-  canvas.width = thumb ? 152 : 1080;
-  canvas.height = thumb ? 190 : h;
+  canvas.width = width;
+  canvas.height = Math.round((width * h) / 1080);
   const c = canvas.getContext("2d");
   c.scale(canvas.width / 1080, canvas.width / 1080);
   const bg = s.color,
@@ -145,17 +164,47 @@ export function render(canvas, photo, s, lang, style = s.style, thumb = false) {
     c.textAlign = align;
     c.textBaseline = "middle";
     c.letterSpacing = (c.direction === "rtl" ? 0 : tracking) + "px";
-    let size = maxSize;
-    do {
-      c.font =
+    const setSize = (size) =>
+      (c.font =
         face === "display"
-          ? "normal " + size + 'px Georgia, "Times New Roman", serif'
-          : (face === "normal" ? "400" : "600") +
-            " " +
-            size +
-            "px Arial, sans-serif";
-      size -= 2;
-    } while (c.measureText(text).width > maxWidth && size > 24);
+          ? `500 ${size}px ${DISPLAY}`
+          : `${face === "normal" ? 400 : 600} ${size}px ${SANS}`);
+    const fit = (line, max, min) => {
+      let size = max;
+      setSize(size);
+      while (size > min && c.measureText(line).width > maxWidth)
+        setSize((size -= 2));
+      return size;
+    };
+    let size = fit(text, maxSize, 24);
+    // A long headline takes two even lines before it gets small.
+    const parts = text.trim().split(/\s+/);
+    if (face === "display" && size < maxSize * 0.6 && parts.length > 1) {
+      let best = 1;
+      let gap = Infinity;
+      for (let k = 1; k < parts.length; k++) {
+        const d = Math.abs(
+          parts.slice(0, k).join(" ").length - parts.slice(k).join(" ").length,
+        );
+        if (d < gap) [best, gap] = [k, d];
+      }
+      const lines = [
+        parts.slice(0, best).join(" "),
+        parts.slice(best).join(" "),
+      ];
+      const two = Math.min(
+        ...lines.map((line) => fit(line, Math.round(maxSize * 0.62), 24)),
+      );
+      if (two > size) {
+        setSize(two);
+        lines.forEach((line, i) =>
+          c.fillText(line, x, y + (i - 0.5) * two * 1.12, maxWidth),
+        );
+        c.restore();
+        return;
+      }
+    }
+    setSize(size);
     c.fillText(text, x, y, maxWidth);
     c.restore();
   }

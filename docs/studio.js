@@ -1,20 +1,16 @@
-import { samples, render, sizes, cost } from "./campaign.js";
+import { samples, render, sizes, cost, fontsReady } from "./campaign.js";
 import { parsePrice } from "./money.js";
-import { normalizeHex } from "./brand.js";
+import { normalizeHex, textOn } from "./brand.js";
 const $ = (id) => document.getElementById(id);
 const words = {
   lock: "Keep brand across products|Conserver la marque et la couleur|الاحتفاظ بالعلامة واللون",
-  studio: "Studio|Studio|الاستوديو",
   drafts: "Drafts|Brouillons|المسودات",
   save: "Save draft|Enregistrer|حفظ",
   export: "Export PNG|Exporter PNG|تصدير PNG",
-  kicker: "Workspace|Espace de travail|مساحة العمل",
   catalog: "Products|Produits|المنتجات",
   upload: "Add a photo|Ajouter une photo|إضافة صورة",
   sample: "Sample collection|Collection démo|مجموعة تجريبية",
   device: "Local preview|Aperçu local|معاينة محلية",
-  properties: "Campaign|Campagne|الحملة",
-  custom: "Customize|Personnaliser|تخصيص",
   design: "Design|Visuel|التصميم",
   copy: "Caption|Légende|المنشور",
   brand: "Brand|Marque|العلامة التجارية",
@@ -37,7 +33,13 @@ const words = {
     "Save a draft to revisit it here.|Enregistrez une création pour la retrouver ici.|احفظ تصميماً للعودة إليه هنا.",
   open: "Open|Ouvrir|فتح",
   remove: "Delete|Supprimer|حذف",
-  confirmed: "Delete this draft?|Supprimer ce brouillon ?|حذف هذه المسودة؟",
+  deleted: "Draft deleted|Brouillon supprimé|تم حذف المسودة",
+  size: "Size|Format|المقاس",
+  layout: "Layout|Composition|التخطيط",
+  all: "All 3 sizes|Les 3 formats|المقاسات الثلاثة",
+  made: "3 images exported|3 images exportées|تم تصدير 3 صور",
+  one: "Image exported|Image exportée|تم تصدير الصورة",
+  guide: "Guide|Guide|الدليل",
   saved: "Draft saved locally|Brouillon enregistré|تم الحفظ",
   failed:
     "Storage unavailable or full. Export a PNG instead.|Stockage indisponible ou saturé. Exportez le PNG.|التخزين غير متاح. صدّر الصورة.",
@@ -79,6 +81,7 @@ const symbols = {
   plus: "M12 4v16M4 12h16",
   down: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   bookmark: "M6 4h12v17l-6-4-6 4z",
+  cross: "M6 6l12 12M18 6L6 18",
 };
 for (const el of document.querySelectorAll("[data-icon]"))
   el.innerHTML =
@@ -108,6 +111,28 @@ function product(i) {
     src: "images/" + file + ".webp",
   };
 }
+// The saved draft was made by this page, but storage can be old or edited.
+function clean(saved) {
+  const base = product(samples[saved?.i] ? saved.i : 0);
+  const pick = (key, ok) => (ok(saved?.[key]) ? saved[key] : base[key]);
+  const word = (v) => typeof v === "string";
+  return {
+    ...base,
+    brand: pick("brand", word),
+    title: pick("title", word),
+    line: pick("line", word),
+    price: pick("price", word),
+    cta: pick("cta", word),
+    src: pick("src", (v) => /^(images\/[\w-]+\.webp|data:image\/)/.test(v)),
+    color: normalizeHex(saved?.color)?.toLowerCase() || base.color,
+    currency: pick("currency", (v) => ["MAD", "EUR", "USD", "GBP"].includes(v)),
+    tone: pick("tone", (v) => ["simple", "soft", "bold"].includes(v)),
+    style: pick("style", (v) => [0, 1, 2].includes(v)),
+    format: pick("format", (v) => [0, 1, 2].includes(v)),
+    focus: pick("focus", (v) => +v >= 0 && +v <= 100),
+    caption: pick("caption", (v) => v === null || word(v)),
+  };
+}
 let state = product(0),
   past = [],
   future = [],
@@ -116,11 +141,22 @@ let state = product(0),
   timer,
   db,
   customDraft;
-function toast(str) {
+function toast(str, undo) {
   $("msg").textContent = str;
+  if (undo) {
+    const b = document.createElement("button");
+    b.textContent = t("undo");
+    b.onclick = () => {
+      $("msg").hidden = true;
+      undo();
+    };
+    // A dialog covers the page, so the message has to sit inside it.
+    $("msg").append(b);
+  }
+  ($("drawer").open ? $("drawer") : document.body).append($("msg"));
   $("msg").hidden = false;
   clearTimeout(timer);
-  timer = setTimeout(() => ($("msg").hidden = true), 3500);
+  timer = setTimeout(() => ($("msg").hidden = true), undo ? 7000 : 3500);
 }
 function button(parent, text, click) {
   const b = document.createElement("button");
@@ -191,9 +227,10 @@ function localize() {
     b.setAttribute("aria-label", label);
     b.append(img, sp);
   });
-  ["portrait", "square", "story"].forEach((x, i) =>
-    button("formats", t(x), () => update({ format: i })),
-  );
+  ["portrait", "square", "story"].forEach((x, i) => {
+    const b = button("formats", t(x), () => update({ format: i }));
+    b.prepend(document.createElement("canvas"));
+  });
   ["studio1", "studio2", "studio3"].forEach((x, i) => {
     const b = button("styles", t(x), () => update({ style: i }));
     b.prepend(document.createElement("canvas"));
@@ -229,17 +266,31 @@ function paint() {
   const valid = !state.price.trim() || parsePrice(state.price) > 0;
   $("price").setAttribute("aria-invalid", String(!valid));
   $("price").setCustomValidity(valid ? "" : t("error"));
-  $("save").disabled = $("export").disabled = !ready;
+  $("save").disabled = $("export").disabled = $("all").disabled = !ready;
+  const root = document.documentElement.style;
+  root.setProperty("--brand", state.color);
+  root.setProperty("--on-brand", textOn(state.color));
   if (!ready) return;
   render($("art"), current, state, lang);
   [...$("styles").children].forEach((b, i) =>
-    render(b.firstChild, current, state, lang, i, true),
+    render(b.firstChild, current, state, lang, {
+      style: i,
+      format: 0,
+      width: 176,
+    }),
+  );
+  [...$("formats").children].forEach((b, i) =>
+    render(b.firstChild, current, state, lang, { format: i, width: 176 }),
   );
 }
 function sync() {
   for (let key of fieldIds) $(key).value = state[key];
   $("caption").value = state.caption ?? suggest();
   $("resolution").textContent = "1080 × " + sizes[state.format] + " px";
+  $("art").setAttribute(
+    "aria-label",
+    [state.brand, state.title, cost(state, lang)].filter(Boolean).join(", "),
+  );
   for (const [parent, key] of [
     ["samples", "i"],
     ["formats", "format"],
@@ -313,6 +364,8 @@ for (let key of ["design", "copy"])
     const isCopy = key === "copy";
     $("design").classList.toggle("active", !isCopy);
     $("copy").classList.toggle("active", isCopy);
+    $("design").setAttribute("aria-pressed", !isCopy);
+    $("copy").setAttribute("aria-pressed", isCopy);
     $("fields").hidden = isCopy;
     $("captions").hidden = !isCopy;
   };
@@ -360,13 +413,36 @@ function valid() {
   }
   return ready;
 }
+function savePng(canvas, format) {
+  const a = document.createElement("a");
+  a.download = `CreatorFlow-1080x${sizes[format]}.png`;
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
 $("export").onclick = () => {
   if (!valid()) return;
-  const a = document.createElement("a");
-  a.download = "CreatorFlow-" + sizes[state.format] + ".png";
-  a.href = $("art").toDataURL("image/png");
-  a.click();
+  savePng($("art"), state.format);
+  toast(t("one"));
 };
+$("all").onclick = () => {
+  if (!valid()) return;
+  const canvas = document.createElement("canvas");
+  sizes.forEach((_, format) => {
+    render(canvas, current, state, lang, { format });
+    savePng(canvas, format);
+  });
+  toast(t("made"));
+};
+// Undo and redo from the keyboard. Text fields keep their own undo.
+document.addEventListener("keydown", (e) => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || $("drawer").open) return;
+  if (e.target.matches("input:not([type=range],[type=checkbox]),textarea"))
+    return;
+  const key = e.key.toLowerCase();
+  if (key !== "z" && key !== "y") return;
+  e.preventDefault();
+  $(key === "y" || e.shiftKey ? "redo" : "undo").click();
+});
 function drafts(action) {
   return new Promise((ok, fail) => {
     if (!db) return fail();
@@ -416,47 +492,62 @@ $("save").onclick = async () => {
     toast(t("failed"));
   }
 };
+async function shelf() {
+  const items = await drafts((s) => s.getAll());
+  $("shelf").replaceChildren();
+  if (!items.length) {
+    const p = document.createElement("p");
+    p.className = "none";
+    p.textContent = t("empty");
+    $("shelf").append(p);
+  }
+  for (const item of items.reverse()) {
+    const wrap = document.createElement("div");
+    wrap.id = "draft" + item.id;
+    wrap.className = "draft";
+    $("shelf").append(wrap);
+    const img = new Image();
+    img.src = item.preview;
+    img.alt = "";
+    const b = document.createElement("b");
+    b.textContent = item.state?.title || item.state?.brand || "–";
+    b.dir = "auto";
+    wrap.append(img, b);
+    button(wrap.id, t("open"), () => {
+      lang = langs.includes(item.lang) ? item.lang : "en";
+      localize();
+      update(clean(item.state));
+      $("drawer").close();
+    });
+    button(wrap.id, t("remove"), async () => {
+      try {
+        await drafts((s) => s.delete(item.id));
+        await Promise.all([count(), shelf()]);
+        toast(t("deleted"), async () => {
+          try {
+            await drafts((s) => s.put(item));
+            await Promise.all([count(), shelf()]);
+          } catch {
+            toast(t("failed"));
+          }
+        });
+        $("close").focus();
+      } catch {
+        toast(t("failed"));
+      }
+    });
+  }
+}
 $("library").onclick = async () => {
   try {
-    const items = await drafts((s) => s.getAll());
-    $("shelf").replaceChildren();
-    if (!items.length) $("shelf").textContent = t("empty");
-    for (const item of items.reverse()) {
-      const wrap = document.createElement("div");
-      wrap.id = "draft" + item.id;
-      wrap.className = "draft";
-      $("shelf").append(wrap);
-      let img = new Image();
-      img.src = item.preview;
-      img.alt = "";
-      const b = document.createElement("b");
-      b.textContent = item.state.title || item.state.brand || "—";
-      wrap.append(img, b);
-      button(wrap.id, t("open"), () => {
-        if (!normalizeHex(item.state.color)) return;
-        lang = item.lang;
-        localize();
-        update(item.state);
-        $("drawer").close();
-      });
-      button(wrap.id, t("remove"), async () => {
-        if (confirm(t("confirmed"))) {
-          await drafts((s) => s.delete(item.id));
-          count();
-          $("drawer").close();
-          $("library").click();
-        }
-      });
-    }
+    await shelf();
     $("drawer").showModal();
   } catch {
     toast(t("failed"));
   }
 };
 $("close").onclick = () => $("drawer").close();
-$("edit").onclick = () => {
-  $("design").click();
-  $("art").scrollIntoView({ block: "center" });
-};
 localize();
 sync();
+// Draw once more when the fonts of the artwork have arrived.
+fontsReady().then(paint);
