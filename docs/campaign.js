@@ -193,7 +193,7 @@ export function render(
         parts.slice(best).join(" "),
       ];
       const two = Math.min(
-        ...lines.map((line) => fit(line, Math.round(maxSize * 0.62), 24)),
+        ...lines.map((line) => fit(line, Math.round(maxSize * 0.58), 24)),
       );
       if (two > size) {
         setSize(two);

@@ -416,23 +416,36 @@ function valid() {
   return ready;
 }
 function savePng(canvas, format) {
-  const a = document.createElement("a");
-  a.download = `CreatorFlow-1080x${sizes[format]}.png`;
-  a.href = canvas.toDataURL("image/png");
-  a.click();
+  return new Promise((ok) =>
+    canvas.toBlob((file) => {
+      const a = document.createElement("a");
+      a.download = `CreatorFlow-1080x${sizes[format]}.png`;
+      a.href = URL.createObjectURL(file);
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      ok();
+    }, "image/png"),
+  );
 }
-$("export").onclick = () => {
+$("export").onclick = async () => {
   if (!valid()) return;
-  savePng($("art"), state.format);
+  await savePng($("art"), state.format);
   toast(t("one"));
 };
-$("all").onclick = () => {
+$("all").onclick = async () => {
   if (!valid()) return;
   const canvas = document.createElement("canvas");
-  sizes.forEach((_, format) => {
-    render(canvas, current, state, lang, { format });
-    savePng(canvas, format);
-  });
+  const design = { ...state };
+  const photo = current;
+  const words = lang;
+  $("all").disabled = true;
+  for (const format of sizes.keys()) {
+    render(canvas, photo, design, words, { format });
+    await savePng(canvas, format);
+    // Browsers drop downloads that start in the same moment.
+    await new Promise((next) => setTimeout(next, 350));
+  }
+  $("all").disabled = !ready;
   toast(t("made"));
 };
 // Undo and redo from the keyboard. Text fields keep their own undo.
