@@ -10,8 +10,8 @@ Une boutique souhaite présenter la même offre en publication carrée et en sto
 
 1. Sélectionnez **Ambre** ou ajoutez une photo JPEG, PNG ou WebP de 10 Mo maximum. Le navigateur réduit les grandes images à 2 000 pixels sur leur côté le plus long.
 2. Renseignez la marque, le titre et l’accroche. Indiquez un prix comme `249,50` ou laissez le champ vide. L’option **Conserver la marque et la couleur** retient aussi la devise et l’appel à l’action lors du changement de produit.
-3. Comparez **Maison**, **Affiche** et **Galerie**. Ajustez le cadrage puis choisissez le format portrait, carré ou story.
-4. Dans **Légende**, adaptez le texte et copiez-le. Enregistrez le brouillon puis exportez le PNG. Après actualisation, retrouvez la création dans **Brouillons**.
+3. Comparez **Maison**, **Affiche** et **Galerie**. Ajustez le cadrage puis choisissez le format portrait, carré ou story. Les vignettes montrent votre campagne dans chaque format et chaque composition.
+4. Dans **Légende**, adaptez le texte et copiez-le. Enregistrez le brouillon puis exportez le PNG, ou **Les 3 formats** en une fois. Après actualisation, retrouvez la création dans **Brouillons**.
 
 Les exemples sont disponibles en français, en anglais et en arabe avec une interface de droite à gauche. Changer de langue conserve les textes personnalisés. Les trois styles de rédaction reposent sur des modèles locaux. Le studio n’envoie aucune requête à un service d’IA et ne publie rien sur les réseaux sociaux.
 
@@ -35,7 +35,7 @@ Ouvrez [le studio en français](http://localhost:8000/?lang=fr) ou [en arabe](ht
 | `app/Support/Demo`, `resources` et `routes` | Catalogue, assistant de création, identité visuelle et écrans Laravel |
 | `scripts/studio.mjs` | Copie du studio dans le répertoire public de Laravel pendant la compilation |
 
-Les formats d’export sont 1080 × 1080, 1080 × 1350 et 1080 × 1920. L’aperçu et l’export utilisent le même canevas. Les polices peuvent varier selon l’appareil. Relisez les titres longs avant diffusion.
+Les formats d’export sont 1080 × 1080, 1080 × 1350 et 1080 × 1920. L’aperçu et l’export utilisent le même canevas. Les polices sont incluses, le rendu est donc identique sur chaque appareil. Les titres longs passent sur deux lignes. Relisez les titres longs avant diffusion.
 
 ## Installer le prototype Laravel
 

@@ -9,9 +9,9 @@ A small shop needs the same offer in a square post and a vertical story. Creator
 ## Try a campaign in one minute
 
 1. Choose **Amber** or upload a JPEG, PNG or WebP up to 10 MB. Photos are decoded locally. Personal uploads are resized to a maximum side of 2,000 pixels.
-2. Type your brand and headline, set a price such as `249,50` or leave it blank, and select a color. **Keep brand across products** retains the brand, currency, color and call to action when switching samples.
-3. Compare **Maison**, **Cover** and **Gallery**. Move the focus slider if cropping hides the subject. Switch between portrait, square and story.
-4. Edit the caption, copy it, save your draft and export. Open **Drafts** after reloading to continue. The editor keeps up to 32 undo steps in memory.
+2. Type your brand and headline, set a price such as `249,50` or leave it blank, and select a color. The studio takes on the color you choose. **Keep brand across products** retains the brand, currency, color and call to action when switching samples.
+3. Compare **Maison**, **Cover** and **Gallery**. Move the focus slider if cropping hides the subject. Switch between portrait, square and story. The small previews show your own campaign in every size and layout.
+4. Edit the caption, copy it, save your draft and export one image or **All 3 sizes** at once. Open **Drafts** after reloading to continue. The editor keeps up to 32 undo steps in memory.
 
 The demo includes English, French and Arabic with right-to-left layout. Samples follow the language selector. Custom writing is preserved. Captions use three editable local templates. No external AI calls, billing, social posting or real account sign-in are enabled.
 
@@ -35,7 +35,7 @@ Open [localhost](http://localhost:8000/). Add `?lang=fr` or `?lang=ar` to set th
 | `app/Support/Demo`, `resources`, `routes` | Laravel product catalog, campaign wizard, business identity and prototype screens |
 | `scripts/studio.mjs` | Copies the same static editor into Laravel's public directory during the build |
 
-**Formats** include 1080 × 1080, 1080 × 1350 and 1080 × 1920. The preview uses the export canvas directly. Appearance can vary slightly by installed fonts. Review long text before printing or posting.
+**Formats** include 1080 × 1080, 1080 × 1350 and 1080 × 1920. The preview uses the export canvas directly. The fonts ship with the studio, so an export looks the same on every device. Long headlines move to two lines. Review long text before printing or posting.
 
 ## Run the full Laravel prototype
 
