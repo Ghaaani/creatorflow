@@ -614,6 +614,7 @@ dialog[open] {
     flex: 1;
     gap: 12px;
     overflow-x: auto;
+    scrollbar-width: thin;
     padding: 6px;
   }
   #samples button {
@@ -716,8 +717,29 @@ dialog[open] {
   .undo {
     display: none;
   }
-  .tools select {
+  /* two rows: name, drafts and language, then the three actions */
+  .logo img {
+    display: none;
+  }
+  .tools {
+    display: contents;
+  }
+  #lang {
+    order: 1;
     max-width: 104px;
+  }
+  header::before {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+  }
+  #save,
+  #all,
+  #export {
+    order: 3;
+  }
+  #library {
+    padding-inline: 8px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
