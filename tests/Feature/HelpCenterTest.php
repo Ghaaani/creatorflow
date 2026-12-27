@@ -18,7 +18,7 @@ class HelpCenterTest extends TestCase
             $this->get('/app/help?lang='.$locale)
                 ->assertOk()
                 ->assertSee('<html lang="'.$locale.'" dir="'.$direction.'">', false)
-                ->assertSee(__('help.title'), false)
+                ->assertSee(__('help.title'))
                 ->assertSee('data-help-center', false)
                 ->assertSee('data-help-search', false)
                 ->assertSee('data-help-form', false);

@@ -70,7 +70,7 @@ class AccountSettingsTest extends TestCase
             $this->assertStringContainsString('name="'.$f.'"', $html, "Missing $f");
         }
         $this->assertSame(6, substr_count($html, 'name="avatar_color"'));
-        $this->assertMatchesRegularExpression('#<input type="email"[^>]*value="salma@example\.ma"[^>]*readonly#', $html);
+        $this->assertMatchesRegularExpression('#<input type="email"[^>]*value="salma@example\.org"[^>]*readonly#', $html);
         $this->assertStringNotContainsString('type="password"', $html);
         $this->assertStringContainsString('<meta name="csrf-token"', $html);
     }
