@@ -17,28 +17,32 @@
   src: url("fonts/tajawal-arabic-400-normal.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
 }
 @font-face {
   font-family: "Tajawal";
   src: url("fonts/tajawal-arabic-500-normal.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
 }
 @font-face {
   font-family: "Tajawal";
   src: url("fonts/tajawal-arabic-700-normal.woff2") format("woff2");
   font-weight: 600 700;
   font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
 }
 @font-face {
   font-family: "El Messiri";
   src: url("fonts/el-messiri-arabic-500-normal.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
-  unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
+  unicode-range:
+    U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC;
 }
 :root {
   --brand: #41212a;
@@ -309,8 +313,52 @@ main {
     0 1px 2px #0000001f,
     0 18px 44px -14px #00000047;
 }
+/* the three sizes together, at one scale */
+#three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(8px, 2vw, 26px);
+  width: min(100%, calc(var(--tall) * 1.68));
+}
+#three button {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+}
+#three canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow:
+    0 1px 2px #0000001f,
+    0 18px 44px -14px #00000047;
+}
+.promise {
+  margin-top: 6px;
+  color: var(--muted);
+}
+#share {
+  margin: -6px 0 18px;
+  background: #fff;
+}
+/* three small sheets, for the button that shows all of them */
+.trio i {
+  width: 22px;
+  height: 28px;
+  margin: 0 0 18px;
+  border-radius: 2px;
+  background: var(--brand);
+  box-shadow:
+    -13px 4px 0 -2px color-mix(in srgb, var(--brand) 55%, #fff),
+    13px 0 0 0 color-mix(in srgb, var(--brand) 75%, #fff);
+}
 .measure {
   margin: 14px 0 18px;
+  text-align: center;
   font-size: 13.5px;
   color: #55534f;
   font-variant-numeric: tabular-nums;
@@ -434,7 +482,14 @@ input[type="color"] {
 }
 input[type="color"] {
   cursor: pointer;
-  background: conic-gradient(#e05252, #e8c54a, #4fae7b, #4a7fd6, #b05bb8, #e05252);
+  background: conic-gradient(
+    #e05252,
+    #e8c54a,
+    #4fae7b,
+    #4a7fd6,
+    #b05bb8,
+    #e05252
+  );
   padding: 7px;
 }
 input::-webkit-color-swatch-wrapper {
@@ -631,6 +686,19 @@ dialog[open] {
   }
   .choices {
     gap: 24px;
+  }
+  .products {
+    flex-wrap: wrap;
+  }
+  .thumbs {
+    gap: 6px;
+  }
+  .thumbs button {
+    width: 74px;
+  }
+  .promise {
+    flex: 1 1 100%;
+    margin: 2px 0 -8px;
   }
 }
 @media (max-width: 860px) {

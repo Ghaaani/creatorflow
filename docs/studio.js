@@ -40,6 +40,10 @@ const words = {
   made: "3 images exported|3 images exportées|تم تصدير 3 صور",
   one: "Image exported|Image exportée|تم تصدير الصورة",
   guide: "Guide|Guide|الدليل",
+  every: "All three|Les trois|الثلاثة",
+  promise:
+    "Pick a product or add your photo. You get a post, a square and a story.|Choisissez un produit ou ajoutez votre photo. Vous obtenez une publication, un carré et une story.|اختر منتجاً أو أضف صورتك، وستحصل على منشور ومربع وقصة.",
+  share: "Share|Partager|مشاركة",
   saved: "Draft saved locally|Brouillon enregistré|تم الحفظ",
   failed:
     "Storage unavailable or full. Export a PNG instead.|Stockage indisponible ou saturé. Exportez le PNG.|التخزين غير متاح. صدّر الصورة.",
@@ -140,7 +144,8 @@ let state = product(0),
   ready = false,
   timer,
   db,
-  customDraft;
+  customDraft,
+  wide = false; // true while the desk shows the three sizes together
 function toast(str, undo) {
   $("msg").textContent = str;
   if (undo) {
@@ -228,9 +233,20 @@ function localize() {
     b.append(img, sp);
   });
   ["portrait", "square", "story"].forEach((x, i) => {
-    const b = button("formats", t(x), () => update({ format: i }));
+    const b = button("formats", t(x), () => oneSize(i));
     b.prepend(document.createElement("canvas"));
   });
+  const trio = button("formats", t("every"), () => {
+    if (wide) return;
+    wide = true;
+    sync();
+    deal();
+  });
+  trio.className = "trio";
+  trio.prepend(document.createElement("i"));
+  [...$("three").children].forEach((b, i) =>
+    b.setAttribute("aria-label", t(["portrait", "square", "story"][i])),
+  );
   ["studio1", "studio2", "studio3"].forEach((x, i) => {
     const b = button("styles", t(x), () => update({ style: i }));
     b.prepend(document.createElement("canvas"));
@@ -246,6 +262,33 @@ $("lang").onchange = () => {
   localize();
   sync();
 };
+// Leave the three and work on one size. The size is a change you can undo, the view is not.
+function oneSize(i) {
+  wide = false;
+  if (state.format === i) sync();
+  else update({ format: i });
+}
+// The three sizes come off one pile, like cards.
+function deal() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const middle = $("three").getBoundingClientRect();
+  [...$("three").children].forEach((b, i) => {
+    const box = b.getBoundingClientRect();
+    const x = middle.left + middle.width / 2 - box.left - box.width / 2;
+    b.animate?.(
+      [
+        { transform: `translateX(${x}px) rotate(${(i - 1) * -5}deg)` },
+        { transform: "none" },
+      ],
+      {
+        duration: 620,
+        delay: i * 45,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "backwards",
+      },
+    );
+  });
+}
 function suggest() {
   const s = state,
     detail = [s.title, cost(s, lang)].filter(Boolean).join(" · ");
@@ -271,7 +314,14 @@ function paint() {
   root.setProperty("--brand", state.color);
   root.setProperty("--on-brand", textOn(state.color));
   if (!ready) return;
-  render($("art"), current, state, lang);
+  if (wide)
+    [...$("three").children].forEach((b, i) =>
+      render(b.firstElementChild, current, state, lang, {
+        format: i,
+        width: 640,
+      }),
+    );
+  else render($("art"), current, state, lang);
   [...$("styles").children].forEach((b, i) =>
     render(b.firstChild, current, state, lang, {
       style: i,
@@ -279,14 +329,20 @@ function paint() {
       width: 176,
     }),
   );
-  [...$("formats").children].forEach((b, i) =>
-    render(b.firstChild, current, state, lang, { format: i, width: 176 }),
-  );
+  [...$("formats").children]
+    .slice(0, 3)
+    .forEach((b, i) =>
+      render(b.firstChild, current, state, lang, { format: i, width: 176 }),
+    );
 }
 function sync() {
   for (let key of fieldIds) $(key).value = state[key];
   $("caption").value = state.caption ?? suggest();
-  $("resolution").textContent = "1080 × " + sizes[state.format] + " px";
+  $("art").hidden = wide;
+  $("three").hidden = !wide;
+  $("resolution").textContent = wide
+    ? sizes.map((h) => "1080 × " + h).join(", ") + " px"
+    : "1080 × " + sizes[state.format] + " px";
   $("art").setAttribute(
     "aria-label",
     [state.brand, state.title, cost(state, lang)].filter(Boolean).join(", "),
@@ -299,7 +355,9 @@ function sync() {
     [...$(parent).children].forEach((b, i) =>
       pressed(
         b,
-        state[key] === i && (key !== "i" || !state.src.startsWith("data:")),
+        key === "format" && wide
+          ? i === 3
+          : state[key] === i && (key !== "i" || !state.src.startsWith("data:")),
       ),
     );
   const colors = [
@@ -428,6 +486,7 @@ function savePng(canvas, format) {
   );
 }
 $("export").onclick = async () => {
+  if (wide) return $("all").click();
   if (!valid()) return;
   await savePng($("art"), state.format);
   toast(t("one"));
@@ -447,6 +506,42 @@ $("all").onclick = async () => {
   }
   $("all").disabled = !ready;
   toast(t("made"));
+};
+$("three").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (b) oneSize([...$("three").children].indexOf(b));
+};
+// On a phone the pictures can go straight to WhatsApp or Instagram.
+const asFile = (canvas, format) =>
+  new Promise((ok) =>
+    canvas.toBlob(
+      (blob) =>
+        ok(
+          new File([blob], `CreatorFlow-1080x${sizes[format]}.png`, {
+            type: "image/png",
+          }),
+        ),
+      "image/png",
+    ),
+  );
+try {
+  $("share").hidden = !navigator.canShare?.({
+    files: [new File(["x"], "x.png", { type: "image/png" })],
+  });
+} catch {}
+$("share").onclick = async () => {
+  if (!valid()) return;
+  const canvas = document.createElement("canvas");
+  const files = [];
+  for (const format of wide ? sizes.keys() : [state.format]) {
+    render(canvas, current, state, lang, { format });
+    files.push(await asFile(canvas, format));
+  }
+  try {
+    await navigator.share({ files, text: $("caption").value });
+  } catch {
+    // Closing the share sheet is a choice, not an error.
+  }
 };
 // Undo and redo from the keyboard. Text fields keep their own undo.
 document.addEventListener("keydown", (e) => {

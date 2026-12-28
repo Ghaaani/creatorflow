@@ -57,6 +57,10 @@
     <main>
       <section class="products">
         <h2 data-i="catalog">Products</h2>
+        <p class="promise" data-i="promise">
+          Pick a product or add your photo. You get a post, a square and a
+          story.
+        </p>
         <button id="upload" class="upload">
           <i data-icon="plus"></i><span data-i="upload">Add a photo</span>
         </button>
@@ -77,11 +81,16 @@
             role="img"
             aria-label="Poster preview"
           ></canvas>
+          <div id="three" dir="ltr" hidden>
+            <button><canvas></canvas></button><button><canvas></canvas></button
+            ><button><canvas></canvas></button>
+          </div>
         </div>
         <p class="measure">
           <span id="resolution" dir="ltr">1080 × 1350 px</span>,
           <span data-i="device">Local preview</span>
         </p>
+        <button id="share" data-i="share" hidden>Share</button>
         <div class="choices">
           <div>
             <h3 data-i="size">Size</h3>
