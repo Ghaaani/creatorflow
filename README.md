@@ -6,12 +6,20 @@ A small shop needs the same offer in a square post and a vertical story. Creator
 
 ![CreatorFlow with an amber fragrance campaign, sample photos and design controls](docs/preview.webp)
 
+## Built with
+
+- **Languages:** JavaScript, HTML and CSS for the studio, PHP, Blade and Sass for the prototype
+- **Studio:** ES modules, Canvas, IndexedDB, Clipboard, Web Share and the native `<dialog>`
+- **Prototype:** Laravel 13, PHP 8.3, SQLite, Bootstrap 5, Vite 8 and PostCSS
+- **Testing and hosting:** PHPUnit, Node tests and GitHub Pages
+- **Skills shown:** visual design, three languages with right-to-left layout, image rendering, local-first storage
+
 ## Try a campaign in one minute
 
 1. Choose **Amber** or upload a JPEG, PNG or WebP up to 10 MB. Photos are decoded locally. Personal uploads are resized to a maximum side of 2,000 pixels.
 2. Type your brand and headline, set a price such as `249,50` or leave it blank, and select a color. The studio takes on the color you choose. **Keep brand across products** retains the brand, currency, color and call to action when switching samples.
-3. Compare **Maison**, **Cover** and **Gallery**. Move the focus slider if cropping hides the subject. Switch between portrait, square and story. The small previews show your own campaign in every size and layout.
-4. Edit the caption, copy it, save your draft and export one image or **All 3 sizes** at once. Open **Drafts** after reloading to continue. The editor keeps up to 32 undo steps in memory.
+3. Compare **Maison**, **Cover** and **Gallery**. Move the focus slider if cropping hides the subject. Switch between portrait, square and story, or choose **All three** to see them side by side. The small previews show your own campaign in every size and layout.
+4. Edit the caption, copy it, save your draft and export one image or **All 3 sizes** at once. Where the browser can share files, **Share** sends the picture with its caption to another app. Open **Drafts** after reloading to continue. The editor keeps up to 32 undo steps in memory.
 
 The demo includes English, French and Arabic with right-to-left layout. Samples follow the language selector. Custom writing is preserved. Captions use three editable local templates. No external AI calls, billing, social posting or real account sign-in are enabled.
 

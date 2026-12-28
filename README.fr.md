@@ -6,12 +6,20 @@ Une boutique souhaite présenter la même offre en publication carrée et en sto
 
 ![Campagne de parfum dans le studio CreatorFlow](docs/preview.webp)
 
+## Réalisé avec
+
+- **Langages :** JavaScript, HTML et CSS pour le studio, PHP, Blade et Sass pour le prototype
+- **Studio :** modules ES, Canvas, IndexedDB, presse-papiers, Web Share et `<dialog>` natif
+- **Prototype :** Laravel 13, PHP 8.3, SQLite, Bootstrap 5, Vite 8 et PostCSS
+- **Tests et hébergement :** PHPUnit, tests Node et GitHub Pages
+- **Compétences :** design visuel, trois langues avec affichage de droite à gauche, rendu d’image, stockage local
+
 ## Créer une campagne
 
 1. Sélectionnez **Ambre** ou ajoutez une photo JPEG, PNG ou WebP de 10 Mo maximum. Le navigateur réduit les grandes images à 2 000 pixels sur leur côté le plus long.
 2. Renseignez la marque, le titre et l’accroche. Indiquez un prix comme `249,50` ou laissez le champ vide. L’option **Conserver la marque et la couleur** retient aussi la devise et l’appel à l’action lors du changement de produit.
-3. Comparez **Maison**, **Affiche** et **Galerie**. Ajustez le cadrage puis choisissez le format portrait, carré ou story. Les vignettes montrent votre campagne dans chaque format et chaque composition.
-4. Dans **Légende**, adaptez le texte et copiez-le. Enregistrez le brouillon puis exportez le PNG, ou **Les 3 formats** en une fois. Après actualisation, retrouvez la création dans **Brouillons**.
+3. Comparez **Maison**, **Affiche** et **Galerie**. Ajustez le cadrage puis choisissez le format portrait, carré ou story, ou **Les trois** pour les voir côte à côte. Les vignettes montrent votre campagne dans chaque format et chaque composition.
+4. Dans **Légende**, adaptez le texte et copiez-le. Enregistrez le brouillon puis exportez le PNG, ou **Les 3 formats** en une fois. Si le navigateur sait partager des fichiers, **Partager** envoie l’image et sa légende vers une autre application. Après actualisation, retrouvez la création dans **Brouillons**.
 
 Les exemples sont disponibles en français, en anglais et en arabe avec une interface de droite à gauche. Changer de langue conserve les textes personnalisés. Les trois styles de rédaction reposent sur des modèles locaux. Le studio n’envoie aucune requête à un service d’IA et ne publie rien sur les réseaux sociaux.
 
